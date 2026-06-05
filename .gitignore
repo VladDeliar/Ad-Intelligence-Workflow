@@ -147,6 +147,15 @@ activemq-data/
 # SageMath parsed files
 *.sage.py
 
+# Ad-Intelligence runtime artifacts
+.state/
+output/
+
+# Credentials (реальний Google service-account private key — НІКОЛИ не комітити)
+# Ігноруємо вміст папки, але лишаємо зразок (негація не діє, якщо ігнорувати всю папку).
+credentials/*
+!credentials/sa.json.example
+
 # Environments
 .env
 .envrc
