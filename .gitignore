@@ -151,8 +151,7 @@ activemq-data/
 .state/
 output/
 
-# Credentials (реальний Google service-account private key — НІКОЛИ не комітити)
-# Ігноруємо вміст папки, але лишаємо зразок (негація не діє, якщо ігнорувати всю папку).
+
 credentials/*
 !credentials/sa.json.example
 

@@ -92,6 +92,10 @@ class Settings:
     telegram_bot_token: str = _get("TELEGRAM_BOT_TOKEN")
     telegram_chat_id: str = _get("TELEGRAM_CHAT_ID")
 
+    # ── Планувальник (--serve) ──
+    refresh_every_days: int = int(_get("REFRESH_EVERY_DAYS", "7") or 7)  # інтервал рефрешу
+    timezone: str = _get("TIMEZONE", "Europe/Kyiv")
+
     @property
     def sheets_enabled(self) -> bool:
         return bool(self.google_sa_json and self.google_sheet_id)

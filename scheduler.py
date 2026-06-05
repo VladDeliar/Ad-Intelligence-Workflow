@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import logging
 
+from config import settings
 from notify import notify
 from pipeline import run_once
 
@@ -15,7 +16,7 @@ log = logging.getLogger("ad-intel.scheduler")
 
 
 def job(mock: bool = False) -> None:
-    log.info("Старт щотижневого рефрешу (mock=%s)", mock)
+    log.info("Старт рефрешу (mock=%s)", mock)
     res = run_once(mock=mock, write=True)
     log.info(
         "Готово: брендів=%s, креативів=%s, нових=%s",
@@ -26,14 +27,16 @@ def job(mock: bool = False) -> None:
 
 def serve(mock: bool = False) -> None:
     from apscheduler.schedulers.blocking import BlockingScheduler
-    from apscheduler.triggers.cron import CronTrigger
+    from apscheduler.triggers.interval import IntervalTrigger
 
     job(mock=mock)  # одразу базовий зріз при старті
 
-    scheduler = BlockingScheduler(timezone="Europe/Kyiv")
-    # Щопонеділка о 09:00.
-    scheduler.add_job(lambda: job(mock=mock), CronTrigger(day_of_week="mon", hour=9, minute=0))
-    log.info("Планувальник запущено: щопонеділка 09:00 Europe/Kyiv. Ctrl+C — стоп.")
+    days = settings.refresh_every_days
+    scheduler = BlockingScheduler(timezone=settings.timezone)
+    # Інтервал береться з .env (REFRESH_EVERY_DAYS); відлік від моменту старту.
+    scheduler.add_job(lambda: job(mock=mock), IntervalTrigger(days=days))
+    log.info("Планувальник запущено: рефреш кожні %s дн. (%s). Ctrl+C — стоп.",
+             days, settings.timezone)
     try:
         scheduler.start()
     except (KeyboardInterrupt, SystemExit):
