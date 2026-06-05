@@ -1,0 +1,7 @@
+ad_id,field,ai_value,human_value,match,note
+1001-01,hook_type,question,question,TRUE,хук дослівно питання — вірно
+1001-01,offer,-20%,-20% first order,PARTIAL,знижку зловив; AI скоротив формулювання
+2002-01,language,de,de,TRUE,німецька визначена вірно
+2002-04,hook_type,other,promo,FALSE,"«jünger wirkende Haut» ближче до promo/benefit"
+5005-04,hook_type,social_proof,social_proof,TRUE,"5,000 five-star reviews — соц-доказ"
+1001-06,review_status,needs_review,needs_review,TRUE,порожній креатив коректно відправлено на ревʼю

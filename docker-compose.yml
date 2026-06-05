@@ -1,0 +1,15 @@
+services:
+  ad-intel:
+    build: .
+    env_file:
+      - .env
+    restart: unless-stopped          # підняти контейнер після збою/ребуту хоста
+    volumes:
+      - ./output:/app/output
+      - ./.state:/app/.state
+      - ./credentials:/app/credentials:ro   # Google SA-ключ лишається на хості (не в образі), :ro = тільки читання
+    # Одноразовий прохід:
+    #   docker compose run --rm ad-intel python main.py --once --mock
+    # Планувальник (щотижневий рефреш + Telegram-діф):
+    #   docker compose up
+    command: ["python", "main.py", "--serve"]
